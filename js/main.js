@@ -107,42 +107,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ── Contact / newsletter forms — real Netlify AJAX submit ──
-     Consolidated handler for all Netlify-enabled forms. Submits
-     via fetch() with URL-encoded form data and handles dedicated
-     success states or button feedback. */
-  document.querySelectorAll('form.contact-form, form#contactForm, form[data-netlify="true"]').forEach(form => {
+  /* ── Contact / newsletter forms ─────────────────────────
+     The site is hosted on Vercel (static), so forms post to FormSubmit,
+     which emails each submission to the address below. The first
+     submission triggers a one-time activation email to that inbox. */
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/thewoleisaiah@gmail.com';
+  document.querySelectorAll('form.contact-form, form#contactForm').forEach(form => {
     form.addEventListener('submit', async (e) => {
-      // These styled forms should never trigger a raw/native submit.
       e.preventDefault();
-
-      const isNetlify = form.hasAttribute('data-netlify') ||
-                        form.querySelector('input[name="form-name"]');
-      if (!isNetlify) return;
-
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalLabel = submitBtn ? submitBtn.innerHTML : '';
       const successEl = document.getElementById('formSuccess');
-
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
 
-      // Build the URL-encoded payload (every field + the form-name value).
-      const formData = new FormData(form);
-      if (!formData.has('form-name')) {
-        const nm = form.getAttribute('name');
-        if (nm) formData.set('form-name', nm);
-      }
-      const body = new URLSearchParams(formData).toString();
+      const data = Object.fromEntries(new FormData(form).entries());
+      delete data['form-name'];
+      if (data._honey) return;   // spam bot filled the hidden field
+      const isNewsletter = form.getAttribute('name') === 'newsletter';
+      data._subject = isNewsletter ? 'New newsletter subscriber — thewoleisaiah.com'
+                                   : 'New project inquiry — thewoleisaiah.com';
+      data._template = 'table';
+      data._captcha = 'false';
+      if (data.email) data._replyto = data.email;
 
       try {
-        const res = await fetch('/', {
+        const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
         });
-        if (!res.ok) throw new Error('Netlify responded with ' + res.status);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || ('Status ' + res.status));
 
-        // SUCCESS — reveal the real success state.
         if (successEl && form.id === 'contactForm') {
           form.style.display = 'none';
           successEl.style.display = 'block';
@@ -151,17 +147,16 @@ document.addEventListener('DOMContentLoaded', () => {
           form.reset();
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = form.getAttribute('name') === 'newsletter' ? 'Subscribed ✓' : 'Sent ✓';
+            submitBtn.textContent = isNewsletter ? 'Subscribed ✓' : 'Sent ✓';
             setTimeout(() => { submitBtn.innerHTML = originalLabel; }, 4000);
           }
         }
       } catch (err) {
-        // FAILURE — keep the form visible and let the visitor retry.
         console.error('Form submission failed:', err);
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Couldn’t send — retry';
-          setTimeout(() => { submitBtn.innerHTML = originalLabel; }, 4000);
+          submitBtn.textContent = 'Couldn’t send — please email me directly';
+          setTimeout(() => { submitBtn.innerHTML = originalLabel; }, 5000);
         }
       }
     });

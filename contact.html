@@ -185,8 +185,9 @@
           <button type="button" class="btn btn--outline" onclick="location.reload()">Send Another Message</button>
         </div>
 
-        <form name="projectInquiry" method="POST" data-netlify="true" id="contactForm" class="contact-form">
+        <form name="projectInquiry" method="POST" id="contactForm" class="contact-form">
           <input type="hidden" name="form-name" value="projectInquiry" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="form-group">
             <label class="form-label" for="name">Your Name *</label>

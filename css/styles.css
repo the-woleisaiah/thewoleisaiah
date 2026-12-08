@@ -709,8 +709,6 @@ html[data-theme="dark"] .back-to-top:hover {
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  opacity: 0.92;
-  filter: contrast(1.05);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .hero-visual-card:hover .hero-photo-img {
@@ -719,7 +717,7 @@ html[data-theme="dark"] .back-to-top:hover {
 .hero-photo-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 38, 65, 0.15) 0%, rgba(16, 38, 65, 0.4) 50%, rgba(16, 38, 65, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(16, 38, 65, 0) 0%, rgba(16, 38, 65, 0) 62%, rgba(16, 38, 65, 0.55) 82%, rgba(16, 38, 65, 0.85) 100%);
   pointer-events: none;
 }
 
@@ -1294,7 +1292,7 @@ html[data-theme="dark"] .service-note { background: var(--dark-card); }
 .about-portrait-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 38, 65, 0.05) 0%, rgba(16, 38, 65, 0.45) 55%, rgba(16, 38, 65, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(16, 38, 65, 0) 0%, rgba(16, 38, 65, 0) 65%, rgba(16, 38, 65, 0.55) 83%, rgba(16, 38, 65, 0.85) 100%);
 }
 .about-portrait-meta {
   position: relative;
@@ -1815,3 +1813,27 @@ html[data-theme="dark"] .form-select option {
 @media (max-width: 960px) { .project-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .project-grid--3 { grid-template-columns: 1fr; } }
 .cs-hero-media .cs-frame img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; }
+
+
+/* ══════════ Audit fixes (Dec 2026) ══════════ */
+/* Case study palette: column template via variable so mobile can override it */
+.cs-palette { grid-template-columns: var(--pal, 2fr 1.2fr 1fr); }
+.cs-layout > *, .cs-content > *, .contact-page-grid > * { min-width: 0; }
+.cs-hero h1 { overflow-wrap: anywhere; }
+.contact-option-row > * { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  /* Header: logo + theme toggle + menu only; Contact lives in the menu */
+  .nav-cta { display: none; }
+  /* Hero name card stacks instead of squeezing */
+  .art-bottom-bar { flex-direction: column; align-items: flex-start; gap: 0.6rem; margin: 1rem; }
+  .art-stamp { margin: 1rem; }
+  /* Palettes: 2-up grid */
+  .cs-palette { grid-template-columns: 1fr 1fr; }
+  .cs-color { min-height: 96px; }
+  .cs-meta { gap: 1.1rem; }
+  .contact-option-row { grid-template-columns: 44px 1fr 20px; gap: 1rem; padding: 1.3rem 0; }
+}
+/* Hero name card: stacked at all sizes so the name never wraps */
+.art-bottom-bar { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.art-bottom-bar strong { white-space: nowrap; }
