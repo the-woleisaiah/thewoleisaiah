@@ -1,7 +1,7 @@
 ---
 title: Black & Edge Legal
 type: case
-order: 1
+order: 3
 label: Brand Identity
 discipline: Brand Identity & Strategy
 industry: Real Estate & Corporate Law
@@ -14,7 +14,7 @@ details:
   Industry: Real Estate, Property & Corporate Law
   Scope: Brand Strategy, Logo, Identity System
   Tools: Illustrator, Photoshop
-  Year: '2026'
+  Year: '2025'
 colors:
 - '#112136'
 - '#E1B576'

@@ -1,7 +1,7 @@
 ---
 title: Kraft Entertainment
 type: case
-order: 5
+order: 2
 label: Brand Identity
 discipline: Logo & Visual Identity
 industry: Family Entertainment & Events

@@ -1,7 +1,7 @@
 ---
 title: C4S Events
 type: case
-order: 3
+order: 5
 label: Visual Identity
 discipline: Visual Identity
 industry: Event Planning
@@ -14,7 +14,7 @@ details:
   Industry: Event Planning & Coordination
   Scope: Brand Strategy, Logo, Identity System
   Tools: Illustrator, Photoshop
-  Year: '2026'
+  Year: '2025'
 colors:
 - '#003366'
 - '#D4AF37'

@@ -1,7 +1,7 @@
 ---
 title: Toviah Event Services
 type: case
-order: 2
+order: 4
 label: Brand Identity
 discipline: Brand Identity
 industry: Event Management
@@ -14,7 +14,7 @@ details:
   Industry: Event Management
   Scope: Brand Strategy, Logo, Identity System
   Tools: Illustrator, Photoshop
-  Year: '2026'
+  Year: '2025'
 colors:
 - '#014D40'
 - '#BD9C5F'
