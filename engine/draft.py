@@ -180,6 +180,18 @@ IMAGES (file name, then the image):"""}]
 def main():
     build.normalise_folders()
     targets = sys.argv[1:]
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        waiting = [d.name for d in sorted(PROJECTS.iterdir()) if d.is_dir() and not d.name.startswith(("_", "."))
+                   and not (d / "project.md").exists()]
+        msg = ("No ANTHROPIC_API_KEY set, so automatic drafting is off. "
+               + (f"Waiting for a project.md: {', '.join(waiting)}. " if waiting else "")
+               + "Add a project.md to each folder (copy projects/_TEMPLATE/project.md) and it will build.")
+        print(msg)
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a") as f:
+                f.write(msg + "\n")
+        return
     dirs = [PROJECTS / t for t in targets] if targets else [
         d for d in sorted(PROJECTS.iterdir()) if d.is_dir() and not d.name.startswith(("_", "."))]
     n = sum(draft(d, force=bool(targets)) for d in dirs)

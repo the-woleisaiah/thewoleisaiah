@@ -56,7 +56,8 @@ Every block ends with a line containing only `:::`. Image names are the file nam
 
 ## One-time setup
 
-- **ANTHROPIC_API_KEY**: repo **Settings → Secrets and variables → Actions → New repository secret**, name `ANTHROPIC_API_KEY`, value from console.anthropic.com. It's only needed for drafting from documents. Projects with a filled-in `project.md` build without it.
+- **ANTHROPIC_API_KEY (optional, paid)**: only needed if you want case studies written automatically from raw documents. Without it, everything else still works: upload images plus a filled-in `project.md`. Folders without a `project.md` are skipped until one is added. To turn drafting on: **Settings → Secrets and variables → Actions → New repository secret**, name `ANTHROPIC_API_KEY`, value from console.anthropic.com.
+- **Free way to get a project.md**: upload your brand documents and images in a Claude chat and ask for "a project.md for my portfolio engine". Paste the result into the project folder.
 - **Workflow permission**: **Settings → Actions → General → Workflow permissions → Read and write permissions**.
 
 ## Run it on your computer (optional)
