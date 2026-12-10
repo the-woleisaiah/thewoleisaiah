@@ -150,14 +150,15 @@ class Project:
 
 
 # ───────────────────────── components ─────────────────────────
-def figure(prj, ref, alt, cap=None, brand=False, eager=False):
+def figure(prj, ref, alt, cap=None, brand=False, eager=False, vt=None):
     src, w, h = prj.img(ref)
     cls = "cs-frame cs-frame--brand" if brand else "cs-frame"
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     ref_pol = ' referrerpolicy="no-referrer"' if src.startswith("http") else ""
     c = f"\n          <figcaption>{inline(cap)}</figcaption>" if cap else ""
+    vts = f' style="view-transition-name:{vt}"' if vt else ""
     return f'''        <figure class="{cls}">
-          <img src="{src}" alt="{attr(alt)}" width="{w}" height="{h}" {load} decoding="async"{ref_pol}/>{c}
+          <img src="{src}" alt="{attr(alt)}" width="{w}" height="{h}" {load} decoding="async"{ref_pol}{vts}/>{c}
         </figure>'''
 
 IMG_RE = re.compile(r'^!\[(?P<alt>[^\]]*)\]\((?P<ref>[^)"]+?)(?:\s+"(?P<cap>[^"]*)")?\)\s*(?P<brand>\{brand\})?\s*$')
@@ -395,7 +396,7 @@ def card(p, prj, delay="", compact=False, with_desc=False):
     rp = ' referrerpolicy="no-referrer"' if thumb.startswith("http") else ""
     return f'''      <article class="project-card reveal{delay}" data-category="{"brand" if p["kind"] == "case" else "logo"}">
         <a class="project-visual {theme} has-image" href="{p["href"]}">
-          <img class="visual-img" src="{thumb}" alt="{attr(p["title"])} logo" loading="lazy" decoding="async"{rp} onerror="this.remove()"/>
+          <img class="visual-img" src="{thumb}" alt="{attr(p["title"])} logo" loading="lazy" decoding="async"{rp} style="view-transition-name:p-{p["slug"]}" onerror="this.remove()"/>
           <span class="visual-index">{p["n"]} / {kind_label}</span>
           <span class="visual-symbol">{sym}</span>
           <span class="visual-name">{esc(p["title"])}</span>
@@ -496,7 +497,7 @@ def page(p, prj, items, prjs, head, tail):
   <!-- HERO IMAGE -->
   <section class="cs-hero-media reveal">
     <div class="wrap">
-{figure(prj, p["hero"], p.get("hero_alt") or f"{title} — {label}", brand=True, eager=True)}
+{figure(prj, p["hero"], p.get("hero_alt") or f"{title} — {label}", brand=True, eager=True, vt="p-" + p["slug"])}
     </div>
   </section>
 

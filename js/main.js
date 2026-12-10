@@ -250,3 +250,66 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+
+/* ═══════════════════════════════════════════════════════
+   MOTION — in-view triggers, card tilt, contents highlight
+════════════════════════════════════════════════════════ */
+(function motion() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Elements that animate when they scroll into view
+  const targets = document.querySelectorAll(
+    '.cs-content .cs-frame, .cs-palette, .cs-type, .cs-values, .cs-points'
+  );
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(el => io.observe(el));
+  }
+
+  // Project cards tilt toward the cursor (mouse only)
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.project-visual').forEach(card => {
+      let frame = 0;
+      card.addEventListener('pointermove', (ev) => {
+        const r = card.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width - 0.5;
+        const y = (ev.clientY - r.top) / r.height - 0.5;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          card.classList.add('is-tilting');
+          card.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+          card.style.setProperty('--mx', x.toFixed(3));
+          card.style.setProperty('--my', y.toFixed(3));
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        card.classList.remove('is-tilting');
+        ['--rx', '--ry', '--mx', '--my'].forEach(v => card.style.removeProperty(v));
+      });
+    });
+  }
+
+  // Case studies: highlight the chapter you are reading
+  const links = [...document.querySelectorAll('.cs-toc a[href^="#"]')];
+  if (links.length && 'IntersectionObserver' in window) {
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(a => a.classList.remove('is-active'));
+          const a = byId.get(e.target.id);
+          if (a) a.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+})();
