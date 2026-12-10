@@ -18,6 +18,18 @@ Add or update a project by uploading a folder to GitHub. No coding, no prompts.
    - To change wording: open the pull request's **Files changed**, find `project.md`, click **⋯ → Edit file**, save to the same branch. It rebuilds by itself.
 6. Happy with it? **Merge pull request**. It goes live on thewoleisaiah.vercel.app.
 
+## Write a journal post
+
+1. Copy `journal/_TEMPLATE/post.md` (or draft the post with Claude in chat and ask for "a post.md for my journal").
+2. On github.com open **journal** → **Add file → Upload files**, drag in a folder named after the post (for example `before-the-logo`) containing `post.md` and any images.
+3. Choose **Create a new branch and start a pull request**, check the Vercel preview, then **Merge**.
+
+The engine builds `journal-<folder-name>.html`, lists it on the Journal page (newest first, by `date:`), shows topic filters once posts span more than one topic, and adds it to the sitemap. Set `draft: true` to keep a post off the site. Delete the folder to remove a post.
+
+Topics (`category:`): `brand` (Brand Thinking), `digital` (Digital Design), `practice` (Creative Practice), `faith` (Faith & Purpose).
+
+Inside a post: `## Heading`, `### Smaller heading`, paragraphs, `- bullets`, `1. numbered`, `> quote`, `![Alt](image "Caption")`, and the same `::: grid` block as projects.
+
 ## Update an existing project
 
 Edit `projects/<name>/project.md` on github.com (pencil icon). Choose "create a new branch" for a preview first, or commit straight to `main` to publish immediately. To swap an image, upload a new file **with the same name** into the project folder.
