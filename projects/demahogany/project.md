@@ -1,7 +1,7 @@
 ---
 title: Demahogany
 type: case
-order: 7
+order: 4
 label: Brand Identity
 discipline: Brand Identity & Guidelines
 industry: Restaurant, Bar & Catering

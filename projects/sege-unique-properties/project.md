@@ -1,7 +1,7 @@
 ---
 title: Ségé Unique Properties
 type: logo
-order: 8
+order: 5
 label: Logo Design
 discipline: Logo Design
 industry: Real Estate

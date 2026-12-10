@@ -1,7 +1,7 @@
 ---
 title: Versedom
 type: case
-order: 2
+order: 7
 label: Brand Guidelines
 discipline: Brand Guidelines
 industry: Publishing & Storytelling

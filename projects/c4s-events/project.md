@@ -1,7 +1,7 @@
 ---
 title: C4S Events
 type: case
-order: 6
+order: 3
 label: Visual Identity
 discipline: Visual Identity
 industry: Event Planning

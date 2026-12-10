@@ -1,7 +1,7 @@
 ---
 title: The Living Worshippers
 type: logo
-order: 9
+order: 6
 label: Logo Design
 discipline: Logo Design & Campaign
 industry: Worship Ministry

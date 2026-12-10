@@ -1,7 +1,7 @@
 ---
 title: Houserent
 type: logo
-order: 10
+order: 4
 label: Logo Design
 discipline: Logo Design & Launch
 industry: Property Rentals

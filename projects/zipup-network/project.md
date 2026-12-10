@@ -1,7 +1,7 @@
 ---
 title: Zipup Network
 type: logo
-order: 7
+order: 3
 label: Logo Design
 discipline: Logo Design
 industry: Youth Community

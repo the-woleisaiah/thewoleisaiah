@@ -1,7 +1,7 @@
 ---
 title: Your Child’s Health
 type: case
-order: 3
+order: 6
 label: Visual Identity
 discipline: Visual Identity
 industry: Parenting & Child Health

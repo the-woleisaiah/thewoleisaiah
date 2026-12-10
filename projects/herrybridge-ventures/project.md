@@ -1,7 +1,7 @@
 ---
 title: Herrybridge Ventures
 type: logo
-order: 13
+order: 2
 label: Logo Design
 discipline: Logo & Packaging
 industry: Food & Fragrance

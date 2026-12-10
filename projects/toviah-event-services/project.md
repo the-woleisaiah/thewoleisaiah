@@ -1,7 +1,7 @@
 ---
 title: Toviah Event Services
 type: case
-order: 5
+order: 2
 label: Brand Identity
 discipline: Brand Identity
 industry: Event Management

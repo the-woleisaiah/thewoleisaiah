@@ -1,7 +1,7 @@
 ---
 title: ChaphetsHomes
 type: case
-order: 4
+order: 8
 label: Brand Identity
 discipline: Brand Identity
 industry: Real Estate

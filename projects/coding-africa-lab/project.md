@@ -1,7 +1,7 @@
 ---
 title: Coding Africa Lab
 type: logo
-order: 12
+order: 1
 label: Logo Design
 discipline: Logo Design
 industry: Non-profit · Tech Education

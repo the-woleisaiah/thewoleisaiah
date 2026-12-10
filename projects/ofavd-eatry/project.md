@@ -1,7 +1,7 @@
 ---
 title: Ofavd Eatry
 type: logo
-order: 11
+order: 7
 label: Logo Design
 discipline: Logo Design
 industry: Food & Hospitality
