@@ -1921,3 +1921,8 @@ html[data-theme="dark"] .form-select option {
 p.contact-location { color: var(--muted); }
 .section-dark p.contact-location, .contact-section p.contact-location { color: var(--dark-sub); }
 .section-dark h1 em, .section-dark h2 em, .section-dark h3 em { color: var(--blue-lt); }
+
+/* Logo */
+.wordmark-logo { display: block; height: 30px; width: auto; }
+.footer-wordmark .wordmark-logo { height: 40px; }
+@media (max-width: 600px) { .wordmark-logo { height: 26px; } }
