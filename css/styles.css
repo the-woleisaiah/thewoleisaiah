@@ -1737,6 +1737,7 @@ html[data-theme="dark"] .form-select option {
   margin-top: 2rem; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden;
 }
+.cs-values li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .cs-values li { background: var(--paper-pure); padding: 1.2rem 1.3rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
 .cs-values li span { display: block; font-family: var(--display); font-weight: 700; color: var(--ink); font-size: 1.02rem; margin-bottom: 0.2rem; }
 
