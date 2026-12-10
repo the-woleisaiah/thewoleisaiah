@@ -586,6 +586,8 @@ def main(check=False):
     w = work.read_text(encoding="utf-8")
     w = replace_between(w, "CASE-CARDS", "\n".join(card(p, prjs[p["slug"]], DELAYS[i % 2], with_desc=True) for i, p in enumerate(cases)), "work.html")
     w = replace_between(w, "LOGO-CARDS", "\n".join(card(p, prjs[p["slug"]], DELAYS[i % 3], with_desc=True) for i, p in enumerate(logos)), "work.html")
+    w = re.sub(r'(href="#brand-identity">Brand Identity &middot; )\d+', rf"\g<1>{len(cases)}", w)
+    w = re.sub(r'(href="#logo-design">Logo Design &middot; )\d+', rf"\g<1>{len(logos)}", w)
     work.write_text(w, encoding="utf-8")
 
     featured = [p for p in items if p.get("featured")][:4] or cases[:4]
