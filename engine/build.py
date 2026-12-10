@@ -57,13 +57,25 @@ def slugify(s):
     s = re.sub(r"[^a-z0-9]+", "-", s)
     return s.strip("-") or "x"
 
-def text_on(hexv):
+def _lum(hexv):
     h = hexv.lstrip("#")
     if len(h) == 3:
         h = "".join(c * 2 for c in h)
-    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
-    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-    return "#112136" if lum > 0.55 else "#f7f5f0"
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+def text_on(hexv):
+    """Label colour for a swatch: navy or cream if either passes 4.5:1, else black or white."""
+    bg = _lum(hexv)
+    def ratio(c):
+        l = _lum(c)
+        return (max(bg, l) + 0.05) / (min(bg, l) + 0.05)
+    for pair in (("#112136", "#f7f5f0"), ("#000000", "#ffffff")):
+        best = max(pair, key=ratio)
+        if ratio(best) >= 4.5:
+            return best
+    return max(("#000000", "#ffffff"), key=ratio)
 
 
 # ───────────────────────── images ─────────────────────────
