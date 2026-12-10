@@ -1975,3 +1975,7 @@ html[data-theme="dark"] .tool-tile { border-color: transparent; }
   .exp-row.reveal { transform: translateX(-14px); }
   .exp-row.reveal.visible { transform: none; }
 }
+
+/* Contact form fallback when sending fails */
+.form-fallback { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-pure, #fff); color: var(--ink); font-size: 0.92rem; line-height: 1.6; }
+.form-fallback a { color: var(--blue-ink); font-weight: 600; text-decoration: underline; }

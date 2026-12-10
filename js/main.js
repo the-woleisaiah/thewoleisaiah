@@ -153,11 +153,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } catch (err) {
         console.error('Form submission failed:', err);
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Couldn’t send — please email me directly';
-          setTimeout(() => { submitBtn.innerHTML = originalLabel; }, 5000);
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalLabel; }
+        // Never lose the message: offer a ready-made email with everything they typed
+        const lines = Object.entries(data)
+          .filter(([k, v]) => !k.startsWith('_') && v)
+          .map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`);
+        const mailto = 'mailto:thewoleisaiah@gmail.com'
+          + '?subject=' + encodeURIComponent(data._subject || 'Enquiry from thewoleisaiah.com')
+          + '&body=' + encodeURIComponent(lines.join('\n'));
+        let note = form.querySelector('.form-fallback');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'form-fallback';
+          note.setAttribute('role', 'alert');
+          form.appendChild(note);
         }
+        note.innerHTML = 'Sorry, the form couldn’t send just now. '
+          + '<a href="' + mailto + '">Send it by email instead</a> (your message is already filled in), '
+          + 'or write to <a href="mailto:thewoleisaiah@gmail.com">thewoleisaiah@gmail.com</a>.';
       }
     });
   });
