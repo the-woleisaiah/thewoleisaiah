@@ -22,3 +22,5 @@ yarn-error.log*
 
 # Duplicate backup folder (if present)
 New/
+__pycache__/
+*.pyc
