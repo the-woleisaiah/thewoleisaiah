@@ -4,7 +4,6 @@
    Based in Nigeria · Working Globally
 ════════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
 
 /* ── Design Tokens ─────────────────────────────────────────── */
 :root {
@@ -1838,3 +1837,75 @@ html[data-theme="dark"] .form-select option {
 /* Hero name card: stacked at all sizes so the name never wraps */
 .art-bottom-bar { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
 .art-bottom-bar strong { white-space: nowrap; }
+
+/* ═══════════════════════════════════════════════════════
+   MOTION — page transitions, image reveals, palette fills,
+   card tilt. All of it is off for "reduce motion" users.
+════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Page-to-page: the card image grows into the case-study hero */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  ::view-transition-old(root) { animation: vt-out 0.3s ease both; }
+  ::view-transition-new(root) { animation: vt-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+  html:active-view-transition .cs-hero-media.reveal { opacity: 1; transform: none; transition: none; }
+  html:active-view-transition .cs-hero-media .cs-frame img { animation: none; }
+
+  /* Case-study hero image wipes up on a direct visit */
+  .cs-hero-media .cs-frame img { animation: wipe-up 1.1s 0.25s cubic-bezier(0.77, 0, 0.18, 1) both; }
+  @keyframes wipe-up {
+    from { clip-path: inset(100% 0 0 0 round var(--radius-lg)); transform: scale(1.06); }
+    to   { clip-path: inset(0 0 0 0 round var(--radius-lg)); transform: scale(1); }
+  }
+
+  /* Chapter images: soft unmask as they scroll in */
+  .cs-content .cs-frame img {
+    clip-path: inset(12% 4% 12% 4% round var(--radius-lg));
+    transform: scale(1.05); opacity: 0.2;
+    transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+  }
+  .cs-content .cs-frame.in img { clip-path: inset(0 0 0 0 round var(--radius-lg)); transform: scale(1); opacity: 1; }
+  .cs-grid-2 .cs-frame:nth-child(2) img, .cs-grid-3 .cs-frame:nth-child(2) img { transition-delay: 0.08s; }
+  .cs-grid-3 .cs-frame:nth-child(3) img { transition-delay: 0.16s; }
+
+  /* Palette: each colour pours in, one after another */
+  .cs-palette .cs-color {
+    clip-path: inset(100% 0 0 0 round var(--radius-lg));
+    transition: clip-path 0.9s cubic-bezier(0.77, 0, 0.18, 1);
+  }
+  .cs-palette .cs-color > * { opacity: 0; transform: translateY(8px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .cs-palette.in .cs-color { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+  .cs-palette.in .cs-color > * { opacity: 1; transform: none; transition-delay: 0.55s; }
+  .cs-palette .cs-color:nth-child(2) { transition-delay: 0.12s; }
+  .cs-palette .cs-color:nth-child(3) { transition-delay: 0.24s; }
+  .cs-palette .cs-color:nth-child(4) { transition-delay: 0.36s; }
+  .cs-palette .cs-color:nth-child(5) { transition-delay: 0.48s; }
+  .cs-palette .cs-color:nth-child(6) { transition-delay: 0.6s; }
+
+  /* Type specimen: the big "Aa" draws itself in */
+  .cs-type .cs-type-sample { transition: letter-spacing 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease; letter-spacing: 0.35em; opacity: 0; }
+  .cs-type.in .cs-type-sample { letter-spacing: normal; opacity: 1; }
+
+  /* Values and points: stagger in */
+  .cs-values li, .cs-points > div { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .cs-values.in li, .cs-points.in > div { opacity: 1; transform: none; }
+  .cs-values.in li:nth-child(2), .cs-points.in > div:nth-child(2) { transition-delay: 0.08s; }
+  .cs-values.in li:nth-child(3), .cs-points.in > div:nth-child(3) { transition-delay: 0.16s; }
+  .cs-values.in li:nth-child(4), .cs-points.in > div:nth-child(4) { transition-delay: 0.24s; }
+  .cs-values.in li:nth-child(5), .cs-points.in > div:nth-child(5) { transition-delay: 0.32s; }
+  .cs-values.in li:nth-child(6), .cs-points.in > div:nth-child(6) { transition-delay: 0.4s; }
+
+  /* Project cards: gentle 3D tilt that follows the cursor */
+  @media (hover: hover) and (pointer: fine) {
+    .project-visual:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
+    .project-visual.is-tilting { transition: transform 0.12s linear, box-shadow 0.3s ease; }
+    .project-visual.has-image:hover .visual-img { transform: translate(calc(var(--mx, 0) * -8px), calc(var(--my, 0) * -8px)) scale(1.06); }
+  }
+}
+
+/* Reading position in the case-study table of contents */
+.cs-toc a { position: relative; }
+.cs-toc a.is-active { font-weight: 600; }
