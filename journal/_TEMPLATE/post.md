@@ -9,6 +9,7 @@ summary: One or two sentences shown on the Journal page and in link previews.
 type: Essay                 # small label on the card (Essay, Notes, Guide…)
 cover: cover                # image file name in this folder, shown under the title
 cover_alt: What the cover image shows
+week:                       # optional number: orders posts that share a date (e.g. a series)
 draft: false                # true = keep it off the site for now
 ---
 

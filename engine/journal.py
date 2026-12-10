@@ -60,7 +60,7 @@ def load_posts(errors):
             posts.append(meta)
         except B.ProjectError as e:
             errors.append(str(e))
-    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    posts.sort(key=lambda p: (p["date"], float(p.get("week") or 0), p["slug"]), reverse=True)
     return posts
 
 
@@ -136,8 +136,8 @@ def card(p, n, delay=""):
     kind = (p.get("type") or "Essay").upper()
     return f'''      <article class="service-card journal-card reveal{delay}" data-category="{p["category"]}">
         <div class="service-top">
-          <span class="mono-tag" style="color:var(--blue-ink);">{n:02d} / {B.esc(cat)}</span>
-          <span class="mono-tag">{B.esc(kind)}</span>
+          <span class="mono-tag" style="color:var(--blue-ink);">{B.esc(kind if p.get("type") else cat)}</span>
+          <span class="mono-tag">{n:02d}</span>
         </div>
         <h3><a href="{p["href"]}">{B.inline(p["title"])}</a></h3>
         <p>{B.inline(p["summary"])}</p>
