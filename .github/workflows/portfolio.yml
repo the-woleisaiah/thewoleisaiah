@@ -1,0 +1,59 @@
+name: Portfolio engine
+
+# Runs when you add or change anything in projects/ (or the engine itself).
+# On a pull request: drafts missing case studies, builds the pages, and commits
+# them to the same branch, so the Vercel preview shows the finished result.
+# On main: rebuilds, so direct edits to a project.md also go live.
+on:
+  pull_request:
+    paths: ["projects/**", "engine/**"]
+  push:
+    branches: [main]
+    paths: ["projects/**", "engine/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # forks can't receive the API key or push back, so only run for branches in this repo
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - run: pip install -r engine/requirements.txt
+
+      - name: Draft case studies from your documents
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python engine/draft.py
+
+      - name: Build pages, grids and sitemap
+        run: python engine/build.py
+
+      - name: Commit the built site
+        run: |
+          git config user.name "portfolio-engine[bot]"
+          git config user.email "portfolio-engine@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "Build portfolio pages"
+            git push
+            echo "Built and committed. The Vercel preview on this pull request now shows the result." >> "$GITHUB_STEP_SUMMARY"
+          fi
