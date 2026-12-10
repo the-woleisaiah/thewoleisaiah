@@ -1924,5 +1924,7 @@ p.contact-location { color: var(--muted); }
 
 /* Logo */
 .wordmark-logo { display: block; height: 30px; width: auto; }
+.wordmark-name { padding-left: 10px; border-left: 1.5px solid var(--line); line-height: 1; }
 .footer-wordmark .wordmark-logo { height: 40px; }
-@media (max-width: 600px) { .wordmark-logo { height: 26px; } }
+@media (max-width: 600px) { .wordmark-logo { height: 26px; } .wordmark { font-size: 17px; } }
+@media (max-width: 360px) { .wordmark-name { display: none; } }
