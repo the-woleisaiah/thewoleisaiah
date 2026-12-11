@@ -159,14 +159,30 @@ def page(p, posts, head, tail):
         src = prj.img(p["cover"])[0]
         og = src if src.startswith("http") else f"{B.SITE_URL}/{src}"
     h = head
-    h = re.sub(r"<title>.*?</title>", f"<title>{B.esc(B.plain(title))} | Journal | thewoleisaiah</title>", h, flags=re.S)
-    h = re.sub(r'<meta name="description" content="[^"]*"/>', f'<meta name="description" content="{B.attr(summary)}"/>', h)
     h = re.sub(r'<meta property="og:title" content="[^"]*"/>', f'<meta property="og:title" content="{B.attr(B.plain(title))}"/>', h)
     h = re.sub(r'<meta property="og:description" content="[^"]*"/>', f'<meta property="og:description" content="{B.attr(summary)}"/>', h)
     h = re.sub(r'<meta property="og:url" content="[^"]*"/>', f'<meta property="og:url" content="{url}"/>', h)
     h = re.sub(r'<meta property="og:image" content="[^"]*"/>', f'<meta property="og:image" content="{og}"/>', h)
     h = re.sub(r'<meta property="og:type" content="[^"]*"/>', '<meta property="og:type" content="article"/>', h)
     h = re.sub(r'<link rel="canonical" href="[^"]*"\s*/?>', f'<link rel="canonical" href="{url}"/>', h)
+    h = re.sub(r"<title>.*?</title>", f"<title>{B.esc(B.plain(title))} | thewoleisaiah</title>", h, flags=re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*"/>', f'<meta name="description" content="{B.attr(B.seo_desc(summary))}"/>', h)
+    h = re.sub(r'\n<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
+    iso = p["date"].isoformat()
+    post = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": B.plain(title)[:110],
+            "description": B.seo_desc(summary), "datePublished": iso, "dateModified": iso,
+            "author": B.PERSON_REF, "publisher": B.PERSON_REF, "image": og, "url": url,
+            "mainEntityOfPage": url, "articleSection": CATEGORIES[p["category"]], "inLanguage": "en",
+            "wordCount": len(re.findall(r"\w+", p["_body"]))}
+    if p.get("type"):
+        post["isPartOf"] = {"@type": "CreativeWorkSeries", "name": "IN THE BEGINNING"} if "In the Beginning" in p["type"] else None
+        if not post["isPartOf"]:
+            del post["isPartOf"]
+    crumbs = B.breadcrumb([("Home", f"{B.SITE_URL}/"), ("Journal", f"{B.SITE_URL}/blog.html"), (B.plain(title), url)])
+    meta = (f'\n<meta property="article:published_time" content="{iso}"/>'
+            f'\n<meta property="article:author" content="Aluko Oluwole Isaiah"/>'
+            f'\n<meta property="article:section" content="{B.attr(CATEGORIES[p["category"]])}"/>')
+    h = h.replace("</head>", meta + B.jsonld(post, crumbs) + "\n</head>", 1)
     h = re.sub(r'<li><a href="work.html"[^>]*>', '<li><a href="work.html">', h)
     h = re.sub(r'<li><a href="blog.html"[^>]*>', '<li><a href="blog.html" class="active" aria-current="page">', h)
     body = render_body(prj, p["_body"])
@@ -260,6 +276,12 @@ def build(head, tail):
         filters = '      <button class="filter-btn active" data-filter="all">All</button>\n' + "\n".join(
             f'      <button class="filter-btn" data-filter="{c}">{B.esc(CATEGORIES[c])}</button>' for c in used)
     t = B.replace_between(t, "JOURNAL-FILTERS", filters, "blog.html")
+    listing = {"@context": "https://schema.org", "@type": "Blog", "name": "thewoleisaiah Journal",
+               "url": f"{B.SITE_URL}/blog.html", "author": B.PERSON_REF, "inLanguage": "en",
+               "blogPost": [{"@type": "BlogPosting", "headline": B.plain(p["title"])[:110], "url": f"{B.SITE_URL}/{p['href']}",
+                             "datePublished": p["date"].isoformat(), "author": B.PERSON_REF} for p in posts]}
+    t = re.sub(r'\n<script type="application/ld\+json">.*?</script>', "", t, flags=re.S)
+    t = t.replace("</head>", B.jsonld(listing) + "\n</head>", 1)
     blog.write_text(t, encoding="utf-8")
     print(f"{len(posts)} journal post(s)")
-    return list(pages)
+    return list(pages), {p["href"]: p["date"].isoformat() for p in posts}
