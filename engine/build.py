@@ -105,10 +105,11 @@ def _source_images(pdir):
             out.setdefault(p.stem.lower(), p)
     return out
 
-def optimise(src, slug, name):
+def optimise(src, slug, name, base=None):
     """Source image → assets/work/<slug>/<name>.jpg (≤1600px wide, progressive JPEG)."""
-    out = ASSETS / slug / f"{name}.jpg"
-    key = f"{slug}/{name}"
+    base = base or ASSETS
+    out = base / slug / f"{name}.jpg"
+    key = f"{base.name}/{slug}/{name}" if base != ASSETS else f"{slug}/{name}"
     cache = _load_cache()
     digest = _sha(src)
     if not out.exists() or cache.get(key) != digest:
@@ -132,8 +133,9 @@ def optimise(src, slug, name):
 
 
 class Project:
-    def __init__(self, pdir):
+    def __init__(self, pdir, base=None):
         self.dir = pdir
+        self.base = base or ASSETS
         self.slug = pdir.name
         self.sources = _source_images(pdir)
         self.used = set()
@@ -148,11 +150,11 @@ class Project:
         src = self.sources.get(key) or self.sources.get(Path(ref).name.lower()) or self.sources.get(stem.lower())
         name = slugify(stem)
         if src:
-            out = optimise(src, self.slug, name)
+            out = optimise(src, self.slug, name, self.base)
         else:
-            out = ASSETS / self.slug / f"{name}.jpg"
+            out = self.base / self.slug / f"{name}.jpg"
             if not out.exists():
-                raise ProjectError(f'image "{ref}" not found in projects/{self.slug}/ or assets/work/{self.slug}/')
+                raise ProjectError(f'image "{ref}" not found in {self.dir.parent.name}/{self.slug}/ or {out.parent.relative_to(ROOT)}/')
         rel = out.relative_to(ROOT).as_posix()
         if rel not in _dims:
             with Image.open(out) as im:
@@ -569,7 +571,7 @@ def main(check=False):
     if check:
         return
 
-    for name, html_text in pages.items():
+    for name, html_text in list(pages.items()):
         f = ROOT / name
         if not f.exists() or f.read_text(encoding="utf-8") != html_text:
             f.write_text(html_text, encoding="utf-8")
@@ -596,6 +598,10 @@ def main(check=False):
     x = replace_between(x, "FEATURED", "\n".join(card(p, prjs[p["slug"]], DELAYS[i % 2]) for i, p in enumerate(featured)), "index.html")
     x = re.sub(r"View Complete Portfolio \(\d+\+? Projects\)", f"View Complete Portfolio ({len(items)} Projects)", x)
     idx.write_text(x, encoding="utf-8")
+
+    import journal
+    jpages = journal.build(head, tail)
+    pages.update({k: None for k in jpages})
 
     static = ["", "work.html", "about.html", "services.html", "framework.html", "blog.html", "contact.html"]
     urls = [u for u in static if u == "" or (ROOT / u).exists()] + list(pages)

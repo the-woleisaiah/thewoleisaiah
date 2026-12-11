@@ -326,3 +326,14 @@ document.addEventListener('DOMContentLoaded', () => {
     byId.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
   }
 })();
+
+/* Journal topic filters */
+(function journalFilters() {
+  const buttons = document.querySelectorAll('.filters [data-filter]');
+  const cards = document.querySelectorAll('#journal-container [data-category]');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    buttons.forEach(b => b.classList.toggle('active', b === btn));
+    cards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.category === f); });
+  }));
+})();

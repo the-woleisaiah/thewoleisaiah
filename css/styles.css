@@ -1979,3 +1979,40 @@ html[data-theme="dark"] .tool-tile { border-color: transparent; }
 /* Contact form fallback when sending fails */
 .form-fallback { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-pure, #fff); color: var(--ink); font-size: 0.92rem; line-height: 1.6; }
 .form-fallback a { color: var(--blue-ink); font-weight: 600; text-decoration: underline; }
+
+/* ═══════ Journal ═══════ */
+.filters:empty { display: none; }
+.journal-card h3 { font-size: 1.35rem; line-height: 1.25; margin: 1.5rem 0 0.8rem; }
+.journal-card h3 a { color: inherit; }
+.journal-card h3 a:hover { color: var(--blue-ink); }
+.journal-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1.2rem; }
+.journal-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+.journal-empty { grid-column: 1 / -1; padding: 3rem 2rem; border: 1px dashed var(--line); border-radius: var(--radius-lg); text-align: center; }
+.journal-empty h3 { margin: 0.8rem 0 0.4rem; }
+.journal-empty p:last-child { color: var(--muted); margin: 0; }
+.article-hero { max-width: 860px; }
+.article-hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.05; margin: 0.6rem 0 1.2rem; overflow-wrap: anywhere; }
+.article-byline { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.8rem; }
+.article-byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.article-byline strong { display: block; font-family: var(--display); color: var(--ink); }
+.article-cover { max-width: 1100px; }
+.article-body { padding-top: 2rem; }
+.prose { max-width: 70ch; margin: 0 auto; font-size: 1.08rem; line-height: 1.85; color: var(--ink); }
+.prose > p { margin: 0 0 1.4em; color: var(--ink-soft, var(--ink)); }
+.prose h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 2.2em 0 0.7em; scroll-margin-top: 100px; }
+.prose h3 { font-size: 1.25rem; margin: 1.8em 0 0.5em; }
+.prose ul, .prose ol { margin: 0 0 1.4em; padding-left: 1.3em; }
+.prose li { margin: 0.4em 0; }
+.prose li::marker { color: var(--blue-ink); }
+.prose a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 3px; }
+.prose blockquote { margin: 2em 0; padding-left: 1.4rem; border-left: 3px solid var(--blue); font-family: var(--editorial); font-style: italic; font-size: 1.35rem; line-height: 1.55; }
+.prose .cs-frame { margin: 2em 0; }
+.prose .cs-grid-2, .prose .cs-grid-3 { margin: 2em 0; }
+.article-end { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.journal-card[hidden] { display: none !important; }
+.journal-card h3 em { color: var(--blue-ink); }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose .article-end a.btn { color: #fff; text-decoration: none; }
+.prose .article-end a.text-link { text-decoration: none; }
+.article-cover .cs-frame img { width: auto; max-width: 100%; max-height: 72vh; margin: 0 auto; }
