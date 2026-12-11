@@ -14,6 +14,7 @@
 <meta property="og:title" content="Contact — thewoleisaiah | Start a Conversation"/>
 <meta property="og:description" content="Get in touch with Aluko Oluwole Isaiah for projects, collaborations, or speaking opportunities."/>
 <meta property="og:url" content="https://thewoleisaiah.vercel.app/contact.html"/>
+<link rel="canonical" href="https://thewoleisaiah.vercel.app/contact.html"/>
 <meta property="og:image" content="https://thewoleisaiah.vercel.app/assets/wole.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 
@@ -96,7 +97,7 @@
         Have a good one<br/><em>in mind?</em>
       </h1>
       <p class="section-intro wide reveal reveal-delay-2" style="font-size:1.05rem;">
-        For brand identity design, conversion websites, creative direction, teaching engagements, or international collaborations, I’d be glad to hear what you are building.
+        Branding, websites, creative direction, teaching or a collaboration: tell me what you're working on.
       </p>
     </div>
   </section>
@@ -112,13 +113,13 @@
           <img src="assets/wole-avatar.jpg" width="62" height="62" decoding="async" onerror="this.src='assets/wole.jpg'" alt="Aluko Oluwole Isaiah" style="width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid var(--blue);flex-shrink:0;"/>
           <div>
             <strong style="font-family:var(--display);font-size:0.98rem;display:block;margin-bottom:0.25rem;color:var(--ink);">Aluko Oluwole Isaiah</strong>
-            <span style="font-size:0.84rem;color:var(--muted);line-height:1.45;display:block;">I personally review every inquiry and look forward to discussing your vision.</span>
+            <span style="font-size:0.84rem;color:var(--muted);line-height:1.45;display:block;">I read every message myself.</span>
           </div>
         </div>
 
         <h2 style="font-size:1.8rem;margin-bottom:1.2rem;">Direct Channels</h2>
         <p style="font-size:0.95rem;color:var(--muted);margin-bottom:2rem;line-height:1.7;">
-          Choose the channel that fits your preferred workflow. I typically respond to all serious inquiries within 24 to 48 business hours.
+          Use whichever channel suits you. I usually reply within one to two working days.
         </p>
 
         <div class="contact-options">
@@ -176,7 +177,7 @@
       <div class="inquiry-form-card reveal reveal-delay-1">
         <h2 style="font-size:1.8rem;margin-bottom:0.8rem;">Project Inquiry</h2>
         <p style="font-size:0.90rem;color:var(--muted);margin-bottom:2rem;">
-          Fill out the brief below to give me context on your objectives, scope, and anticipated timeline.
+          A few details about what you need and when will help me reply properly.
         </p>
 
         <!-- Submission Success State -->
@@ -186,7 +187,7 @@
           </div>
           <h3 style="font-size:1.5rem;letter-spacing:-0.03em;margin-bottom:0.75rem;color:var(--ink);">Inquiry Received!</h3>
           <p style="font-size:0.95rem;color:var(--muted);line-height:1.75;max-width:440px;margin:0 auto 1.75rem;">
-            Thank you for reaching out. I personally review every inquiry and will respond within 24 to 48 business hours with next steps.
+            Thanks for getting in touch. I'll read your message and reply within one to two working days.
           </p>
           <button type="button" class="btn btn--outline" onclick="location.reload()">Send Another Message</button>
         </div>
@@ -220,20 +221,30 @@
               <option value="creative-direction">Creative Direction &amp; Campaign Design</option>
               <option value="ministry-branding">Ministry &amp; Faith-Based Branding</option>
               <option value="mentorship">Design Mentorship &amp; Education</option>
-              <option value="other">Comprehensive Multidisciplinary Scope</option>
+              <option value="other">A bit of everything</option>
             </select>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-pair">
             <div class="form-group">
-              <label class="form-label" for="budget">Estimated Budget (USD)</label>
-              <select class="form-select" id="budget" name="budget">
-                <option value="unspecified">Select range...</option>
-                <option value="1.5k-3k">$1,500 – $3,000</option>
-                <option value="3k-7.5k">$3,000 – $7,500</option>
-                <option value="7.5k-15k">$7,500 – $15,000</option>
-                <option value="15k+">$15,000+</option>
-              </select>
+              <label class="form-label" for="budget">Estimated Budget</label>
+              <div class="budget-row">
+                <select class="form-select budget-currency" id="currency" name="currency" aria-label="Currency">
+                  <option value="NGN">₦ NGN</option>
+                  <option value="USD" selected>$ USD</option>
+                  <option value="GBP">£ GBP</option>
+                  <option value="EUR">€ EUR</option>
+                  <option value="CAD">C$ CAD</option>
+                </select>
+                <select class="form-select" id="budget" name="budget">
+                  <option value="Not sure yet">Not sure yet, let's discuss</option>
+                  <option>$500 – $1,500</option>
+                  <option>$1,500 – $3,000</option>
+                  <option>$3,000 – $7,500</option>
+                  <option>$7,500 – $15,000</option>
+                  <option>$15,000+</option>
+                </select>
+              </div>
             </div>
 
             <div class="form-group">
@@ -273,7 +284,7 @@
     <span class="wordmark-name">thewoleisaiah</span>
         </a>
         <p class="footer-tagline">
-          Multidisciplinary designer connecting brand thinking, digital design, and product experiences worldwide.
+          Brand and digital designer based in Nigeria, working with clients everywhere.
         </p>
       </div>
 

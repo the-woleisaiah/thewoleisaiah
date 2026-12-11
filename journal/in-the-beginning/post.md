@@ -1,6 +1,6 @@
 ---
 title: Why I started *IN THE BEGINNING.*
-date: 2026-12-11
+date: 2026-08-19
 category: faith
 type: In the Beginning · Introduction
 week: 0

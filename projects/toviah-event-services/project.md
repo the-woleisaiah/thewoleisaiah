@@ -20,9 +20,9 @@ colors:
 - '#BD9C5F'
 - '#ECE1D0'
 - '#5F7960'
-hero: https://mir-s3-cdn-cf.behance.net/project_modules/1400/c2a456249809339.6a0f91b254ed6.png
-hero_alt: Toviah monogram on ivory and muted forest green
-card_image: https://mir-s3-cdn-cf.behance.net/project_modules/1400/9dbe43249809339.6a0f91b2554ca.png
+hero: colourways
+hero_alt: Toviah monogram in emerald, gold, ivory and forest green
+card_image: monogram
 card_theme: sand
 symbol: T.
 behance: https://www.behance.net/gallery/249809339/Toviah-Event-Services
@@ -32,7 +32,7 @@ behance: https://www.behance.net/gallery/249809339/Toviah-Event-Services
 
 ## The *brief.*
 
-Toviah is a full-service event management company for corporate and social occasions. It was founded to close a gap in the industry, between **beauty and order**: events that look stunning and also run smoothly.
+Toviah is a full-service event management company for corporate and social occasions. It was founded to close a gap in the industry, between **beauty and order**: events that look beautiful and also run smoothly.
 
 Its vision is to redefine how events are experienced in Nigeria and beyond: not just gatherings, but timeless expressions of beauty, order and joy.
 
@@ -58,11 +58,11 @@ The mark joins the initials **T + E + S** in a circular monogram, a refined embl
 
 The **E** curves with elegance: emotion and experience, the brand’s creative spirit.
 
-![Toviah logo rationale showing T, E and S combined](https://mir-s3-cdn-cf.behance.net/project_modules/1400/60fc8d249809339.6a0f91b253668.png "Logo rationale: t + e + s.")
+![Toviah logo rationale showing T, E and S combined](logo-rationale "Logo rationale: t + e + s.")
 
 ::: grid
-![Toviah horizontal logo lockup](https://mir-s3-cdn-cf.behance.net/project_modules/1400/1a9451249809339.6a0f91b2545a1.png "Horizontal lockup.")
-![Toviah stacked logo lockup](https://mir-s3-cdn-cf.behance.net/project_modules/1400/06f581249809339.6a0f91b254a40.png "Stacked lockup.")
+![Toviah horizontal logo lockup](lockup-horizontal "Horizontal lockup.")
+![Toviah stacked logo lockup](lockup-stacked "Stacked lockup.")
 :::
 
 ## The *system.*
@@ -81,11 +81,11 @@ A palette that feels heritage rather than flashy: deep emerald for trust, signat
 :::
 
 ::: grid
-![Toviah primary typeface Bingo](https://mir-s3-cdn-cf.behance.net/project_modules/1400/450305249809339.6a0f91b254030.png)
-![Toviah secondary typeface Helvetica](https://mir-s3-cdn-cf.behance.net/project_modules/1400/1def9e249809339.6a0f91b2521c4.png)
+![Toviah primary typeface Bingo](type-bingo)
+![Toviah secondary typeface Helvetica](type-helvetica)
 :::
 
 ::: grid
-![Toviah brand pattern in emerald and gold](https://mir-s3-cdn-cf.behance.net/project_modules/1400/abd2e3249809339.6a0f91b2527c4.png "Brand pattern.")
-![Toviah brand pattern on white](https://mir-s3-cdn-cf.behance.net/project_modules/1400/7df271249809339.6a0f91b251744.png "Pattern, light version.")
+![Toviah brand pattern in emerald and gold](pattern "Brand pattern.")
+![Toviah brand pattern on white](pattern-light "Pattern, light version.")
 :::

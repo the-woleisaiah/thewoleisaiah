@@ -1,6 +1,6 @@
 ---
 title: Why you can design your brand but *not yourself.*
-date: 2026-12-11
+date: 2026-08-26
 category: faith
 type: In the Beginning · Week 3, Part 2
 week: 3.5

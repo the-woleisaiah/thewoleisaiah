@@ -1,5 +1,6 @@
 ---
 title: Demahogany
+featured: true
 type: case
 order: 1
 label: Brand Identity
