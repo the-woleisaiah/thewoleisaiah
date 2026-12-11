@@ -51,6 +51,28 @@ def inline(s):
 def plain(s):
     return re.sub(r"[*_`]", "", str(s)).strip()
 
+def seo_desc(s, limit=158):
+    """Plain text for meta descriptions, cut on a word boundary to fit Google's snippet."""
+    s = re.sub(r"\s+", " ", plain(s)).strip()
+    if len(s) <= limit:
+        return s
+    cut = s[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:.")
+    return cut + "…"
+
+
+PERSON_REF = {"@type": "Person", "name": "Aluko Oluwole Isaiah", "alternateName": "thewoleisaiah",
+              "url": "https://thewoleisaiah.vercel.app/about.html"}
+
+
+def jsonld(*objs):
+    return "".join('\n<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "</script>" for o in objs)
+
+
+def breadcrumb(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
 def slugify(s):
     s = plain(s).lower()
     s = re.sub(r"&", " and ", s)
@@ -461,13 +483,28 @@ def page(p, prj, items, prjs, head, tail):
     brand, accent = colors[0], (colors[1] if len(colors) > 1 else colors[0])
     hero_src, _, _ = prj.img(p["hero"])
     og_img = hero_src if hero_src.startswith("http") else f"{SITE_URL}/{hero_src}"
-    seo = p.get("seo_description") or p["summary"]
+    seo = seo_desc(p.get("seo_description") or p["summary"])
+    if len(plain(p.get("seo_description") or "")) > 158 and len(plain(p["summary"])) <= 158:
+        seo = seo_desc(p["summary"])
     t = attr(title)
+    page_title = f"{title} {label} Case Study" if p["kind"] == "case" else f"{title} {label}"
     h = head
-    h = re.sub(r"<title>.*?</title>", f"<title>{esc(title)} — {esc(label)} | thewoleisaiah</title>", h, flags=re.S)
+    h = re.sub(r"<title>.*?</title>", f"<title>{esc(page_title)} | thewoleisaiah</title>", h, flags=re.S)
     h = re.sub(r'<meta name="description" content="[^"]*"/>', f'<meta name="description" content="{attr(seo)}"/>', h)
-    h = re.sub(r'<meta property="og:title" content="[^"]*"/>', f'<meta property="og:title" content="{t} — {attr(label)}"/>', h)
-    h = re.sub(r'<meta property="og:description" content="[^"]*"/>', f'<meta property="og:description" content="{attr(p["summary"])}"/>', h)
+    h = re.sub(r'<meta property="og:title" content="[^"]*"/>', f'<meta property="og:title" content="{attr(page_title)}"/>', h)
+    h = re.sub(r'<meta property="og:description" content="[^"]*"/>', f'<meta property="og:description" content="{attr(seo_desc(p["summary"], 200))}"/>', h)
+    h = re.sub(r'\n<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
+    year = str((p.get("details") or {}).get("Year", "")).strip()
+    work = {"@context": "https://schema.org", "@type": "CreativeWork", "name": f"{plain(title)} {label}",
+            "headline": page_title, "description": seo, "url": f"{SITE_URL}/{p['href']}", "image": og_img,
+            "genre": label, "creator": PERSON_REF, "author": PERSON_REF, "inLanguage": "en"}
+    if year.isdigit():
+        work["dateCreated"] = year
+    client = (p.get("details") or {}).get("Client")
+    if client:
+        work["about"] = {"@type": "Organization", "name": plain(client)}
+    crumbs = breadcrumb([("Home", f"{SITE_URL}/"), ("Work", f"{SITE_URL}/work.html"), (plain(title), f"{SITE_URL}/{p['href']}")])
+    h = h.replace("</head>", jsonld(work, crumbs) + "\n</head>", 1)
     h = re.sub(r'<meta property="og:url" content="[^"]*"/>', f'<meta property="og:url" content="{SITE_URL}/{p["href"]}"/>', h)
     h = re.sub(r'<meta property="og:image" content="[^"]*"/>', f'<meta property="og:image" content="{og_img}"/>', h)
     h = re.sub(r'<link rel="canonical" href="[^"]*"\s*/?>', f'<link rel="canonical" href="{SITE_URL}/{p["href"]}"/>', h)
@@ -600,7 +637,7 @@ def main(check=False):
     idx.write_text(x, encoding="utf-8")
 
     import journal
-    jpages = journal.build(head, tail)
+    jpages, jdates = journal.build(head, tail)
     pages.update({k: None for k in jpages})
 
     static = ["", "work.html", "about.html", "services.html", "framework.html", "blog.html", "contact.html"]
@@ -608,7 +645,8 @@ def main(check=False):
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         pr = "1.0" if u == "" else "0.8" if u in static else "0.7"
-        sm.append(f"  <url><loc>{SITE_URL}/{u}</loc><priority>{pr}</priority></url>")
+        lm = f"<lastmod>{jdates[u]}</lastmod>" if u in jdates else ""
+        sm.append(f"  <url><loc>{SITE_URL}/{u}</loc>{lm}<priority>{pr}</priority></url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 
