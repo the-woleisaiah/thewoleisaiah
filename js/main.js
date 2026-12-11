@@ -367,3 +367,6 @@ document.addEventListener('DOMContentLoaded', () => {
   fill();
   cur.addEventListener('change', fill);
 })();
+
+/* Footer year */
+document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
