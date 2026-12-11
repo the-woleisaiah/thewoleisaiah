@@ -25,7 +25,6 @@ card_image: thumb-applications
 card_theme: blue
 symbol: VR.
 behance: https://www.behance.net/gallery/215246209/Versedom-Brand-Identity-Guidelines
-featured: true
 ---
 
 ## The *brief.*

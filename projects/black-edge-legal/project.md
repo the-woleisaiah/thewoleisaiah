@@ -1,5 +1,6 @@
 ---
 title: Black & Edge Legal
+featured: true
 type: case
 order: 3
 label: Brand Identity
@@ -25,7 +26,6 @@ card_image: thumb
 card_theme: dark
 symbol: BE.
 behance: https://www.behance.net/gallery/249808649/Black-Edge-Legal
-featured: true
 ---
 
 ## The *brief.*

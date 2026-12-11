@@ -1,5 +1,6 @@
 ---
 title: Kraft Entertainment
+featured: true
 type: case
 order: 2
 label: Brand Identity

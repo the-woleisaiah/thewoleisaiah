@@ -32,7 +32,7 @@ behance: https://www.behance.net/gallery/249809339/Toviah-Event-Services
 
 ## The *brief.*
 
-Toviah is a full-service event management company for corporate and social occasions. It was founded to close a gap in the industry, between **beauty and order**: events that look stunning and also run smoothly.
+Toviah is a full-service event management company for corporate and social occasions. It was founded to close a gap in the industry, between **beauty and order**: events that look beautiful and also run smoothly.
 
 Its vision is to redefine how events are experienced in Nigeria and beyond: not just gatherings, but timeless expressions of beauty, order and joy.
 

@@ -1,5 +1,6 @@
 ---
 title: Your Child’s Health
+featured: true
 type: case
 order: 6
 label: Visual Identity
@@ -25,7 +26,6 @@ card_image: thumb
 card_theme: mint
 symbol: YCH
 behance: https://www.behance.net/gallery/231723629/Your-Child-Health-Visual-Identity-Design
-featured: true
 ---
 
 ## The *brief.*

@@ -337,3 +337,33 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.category === f); });
   }));
 })();
+
+/* Contact form: budget ranges in the visitor's currency (about $500 minimum) */
+(function budgetCurrency() {
+  const cur = document.getElementById('currency');
+  const budget = document.getElementById('budget');
+  if (!cur || !budget) return;
+  const BANDS = {
+    NGN: ['₦700,000 – ₦2,000,000', '₦2,000,000 – ₦4,000,000', '₦4,000,000 – ₦10,000,000', '₦10,000,000 – ₦20,000,000', '₦20,000,000+'],
+    USD: ['$500 – $1,500', '$1,500 – $3,000', '$3,000 – $7,500', '$7,500 – $15,000', '$15,000+'],
+    GBP: ['£400 – £1,200', '£1,200 – £2,400', '£2,400 – £6,000', '£6,000 – £12,000', '£12,000+'],
+    EUR: ['€450 – €1,400', '€1,400 – €2,800', '€2,800 – €7,000', '€7,000 – €14,000', '€14,000+'],
+    CAD: ['C$650 – C$2,000', 'C$2,000 – C$4,000', 'C$4,000 – C$10,000', 'C$10,000 – C$20,000', 'C$20,000+'],
+  };
+  const fill = () => {
+    const keep = budget.selectedIndex;
+    budget.innerHTML = '<option value="Not sure yet">Not sure yet, let\'s discuss</option>'
+      + BANDS[cur.value].map(b => `<option>${b}</option>`).join('');
+    budget.selectedIndex = keep;
+  };
+  // Start in the visitor's likely currency
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz === 'Africa/Lagos') cur.value = 'NGN';
+    else if (tz === 'Europe/London') cur.value = 'GBP';
+    else if (/^Europe\//.test(tz)) cur.value = 'EUR';
+    else if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal)/.test(tz)) cur.value = 'CAD';
+  } catch (e) { /* keep USD */ }
+  fill();
+  cur.addEventListener('change', fill);
+})();

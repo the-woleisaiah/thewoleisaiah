@@ -2016,3 +2016,15 @@ html[data-theme="dark"] .tool-tile { border-color: transparent; }
 .prose .article-end a.btn { color: #fff; text-decoration: none; }
 .prose .article-end a.text-link { text-decoration: none; }
 .article-cover .cs-frame img { width: auto; max-width: 100%; max-height: 72vh; margin: 0 auto; }
+
+/* Contact form: currency + budget side by side */
+.budget-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.budget-row .budget-currency { flex: 0 0 7.5rem; }
+.budget-row #budget { flex: 1 1 13rem; min-width: 0; }
+
+/* 404 page */
+.notfound { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding-top: 8rem; padding-bottom: 4rem; }
+.notfound h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.02; margin: 0.6rem 0 1rem; }
+.notfound-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
+.form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 600px) { .form-pair { grid-template-columns: 1fr; } }

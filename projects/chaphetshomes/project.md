@@ -25,7 +25,6 @@ hero_alt: ChaphetsHomes logo on an office reception wall
 card_image: thumb
 card_theme: blue
 symbol: CH
-featured: true
 ---
 
 ## The *brief.*
