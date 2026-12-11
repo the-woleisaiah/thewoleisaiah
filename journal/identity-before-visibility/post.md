@@ -1,6 +1,6 @@
 ---
 title: Identity before *visibility.*
-date: 2026-12-11
+date: 2026-08-13
 category: faith
 type: In the Beginning · Week 2
 week: 2

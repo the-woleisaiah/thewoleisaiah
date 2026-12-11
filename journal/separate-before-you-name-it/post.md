@@ -1,6 +1,6 @@
 ---
 title: Separate before you *name it.*
-date: 2026-12-11
+date: 2026-08-05
 category: faith
 type: In the Beginning · Week 1
 week: 1

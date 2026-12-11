@@ -1,6 +1,6 @@
 ---
 title: Design before *marketing.*
-date: 2026-12-11
+date: 2026-08-26
 category: faith
 type: In the Beginning · Week 3
 week: 3
