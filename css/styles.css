@@ -2028,3 +2028,6 @@ html[data-theme="dark"] .tool-tile { border-color: transparent; }
 .notfound-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
 .form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 @media (max-width: 600px) { .form-pair { grid-template-columns: 1fr; } }
+
+.tool-tile--app { background: none; border: 0; box-shadow: none; padding: 0; overflow: hidden; }
+.tool-tile--app img { width: 100%; height: 100%; }
