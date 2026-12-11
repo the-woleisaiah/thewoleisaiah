@@ -650,9 +650,25 @@ def main(check=False):
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 
+    version_assets()
+
     if _cache is not None:
         CACHE.write_text(json.dumps(_cache, indent=1, sort_keys=True))
     print("Build complete.")
+
+
+def version_assets():
+    """Add ?v=<content hash> to styles and scripts in every page, so browsers fetch the new file after each change."""
+    assets = ["css/styles.css", "css/icons.css", "js/main.js"]
+    ver = {a: hashlib.sha1((ROOT / a).read_bytes()).hexdigest()[:8] for a in assets if (ROOT / a).exists()}
+    pages = [f for f in ROOT.glob("*.html") if not f.name.startswith("google")] + [TEMPLATE]
+    for f in pages:
+        text = f.read_text(encoding="utf-8")
+        new = text
+        for a, v in ver.items():
+            new = re.sub(r'((?:href|src)="/?' + re.escape(a) + r')(\?v=[0-9a-f]+)?"', r'\1?v=' + v + '"', new)
+        if new != text:
+            f.write_text(new, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -6,10 +6,10 @@ name: Portfolio engine
 # On main: rebuilds, so direct edits to a project.md also go live.
 on:
   pull_request:
-    paths: ["projects/**", "journal/**", "engine/**"]
+    paths: ["projects/**", "journal/**", "engine/**", "css/**", "js/**"]
   push:
     branches: [main]
-    paths: ["projects/**", "journal/**", "engine/**"]
+    paths: ["projects/**", "journal/**", "engine/**", "css/**", "js/**"]
   workflow_dispatch:
 
 permissions:
