@@ -370,3 +370,80 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Footer year */
 document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+/* Footer wordmark: the name drawn as a grid of dim squares; a few at a time glow blue and fade back. */
+(function () {
+  const canvas = document.querySelector('.footer-pixels');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const WORD = 'thewoleisaiah';
+  const DIM = [38, 58, 86], GLOW = [77, 163, 255];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cells = [], sparks = [], step = 8, size = 6, raf = 0, visible = false, lastW = 0;
+
+  const newSpark = (now) => ({ cell: (Math.random() * cells.length) | 0, t0: now, life: 1600 + Math.random() * 2400 });
+
+  function layout() {
+    const w = Math.round(canvas.getBoundingClientRect().width);
+    if (!w) return;
+    lastW = w;
+    step = Math.max(3, Math.round(w / 180));
+    size = Math.max(2, step - Math.max(1, Math.round(step * 0.22)));
+    const family = getComputedStyle(document.documentElement).getPropertyValue('--display').trim() || 'sans-serif';
+    const off = document.createElement('canvas'), o = off.getContext('2d');
+    let px = 200;
+    o.font = `800 ${px}px ${family}`;
+    px = Math.floor(px * (0.96 * w) / o.measureText(WORD).width);
+    o.font = `800 ${px}px ${family}`;
+    const m = o.measureText(WORD);
+    const h = Math.ceil((m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) * 1.08);
+    off.width = w; off.height = h;
+    o.font = `800 ${px}px ${family}`;
+    o.textAlign = 'center'; o.fillStyle = '#fff';
+    o.fillText(WORD, w / 2, m.actualBoundingBoxAscent * 1.04);
+    const data = o.getImageData(0, 0, w, h).data;
+    cells = [];
+    for (let y = 0; y + step <= h; y += step)
+      for (let x = 0; x + step <= w; x += step) {
+        const cx = x + (step >> 1), cy = y + (step >> 1);
+        if (data[(cy * w + cx) * 4 + 3] > 120) cells.push([x, y]);
+      }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.style.height = h + 'px';
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const now = performance.now();
+    sparks = Array.from({ length: Math.round(cells.length * 0.045) }, () => {
+      const s = newSpark(now); s.t0 = now - Math.random() * s.life; return s;
+    });
+    draw(now);
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = `rgb(${DIM})`;
+    for (const [x, y] of cells) ctx.fillRect(x, y, size, size);
+    if (still) return;
+    for (let i = 0; i < sparks.length; i++) {
+      let s = sparks[i], p = (now - s.t0) / s.life;
+      if (p >= 1) { s = sparks[i] = newSpark(now); p = 0; }
+      const c = cells[s.cell]; if (!c) continue;
+      const k = Math.sin(Math.PI * p);
+      ctx.fillStyle = `rgb(${DIM.map((d, j) => Math.round(d + (GLOW[j] - d) * k))})`;
+      ctx.fillRect(c[0], c[1], size, size);
+    }
+  }
+
+  function loop(now) { draw(now); raf = visible ? requestAnimationFrame(loop) : 0; }
+
+  const start = () => {
+    layout();
+    new ResizeObserver(() => { const w = Math.round(canvas.getBoundingClientRect().width); if (w && w !== lastW) layout(); }).observe(canvas);
+    if (still) return;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    }).observe(canvas);
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+})();

@@ -2066,3 +2066,8 @@ html[data-theme="dark"] .quote-card { background: var(--dark-card, #132237); }
 .quote-card figcaption strong { display: block; color: var(--ink); font-family: var(--display); }
 .quote-card figcaption span { color: var(--muted); font-size: 0.88rem; }
 .quote-card figcaption .quote-initials { color: #fff; font-size: 1rem; }
+
+/* Dot-matrix wordmark at the foot of the footer */
+.footer-word { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--dark-line); }
+.footer-pixels { display: block; width: 100%; height: clamp(60px, 14vw, 190px); }
+@media (max-width: 600px) { .site-footer { padding-bottom: 5.5rem; } }
