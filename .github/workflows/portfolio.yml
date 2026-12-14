@@ -6,10 +6,10 @@ name: Portfolio engine
 # On main: rebuilds, so direct edits to a project.md also go live.
 on:
   pull_request:
-    paths: ["projects/**", "journal/**", "engine/**", "css/**", "js/**"]
+    paths: ["projects/**", "journal/**", "testimonials/**", "engine/**", "css/**", "js/**"]
   push:
     branches: [main]
-    paths: ["projects/**", "journal/**", "engine/**", "css/**", "js/**"]
+    paths: ["projects/**", "journal/**", "testimonials/**", "engine/**", "css/**", "js/**"]
   workflow_dispatch:
 
 permissions:
@@ -53,7 +53,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing changed." >> "$GITHUB_STEP_SUMMARY"
           else
-            git commit -m "Build portfolio pages"
+            git commit -m "Build portfolio pages [skip ci]"
             git push
             echo "Built and committed. The Vercel preview on this pull request now shows the result." >> "$GITHUB_STEP_SUMMARY"
           fi

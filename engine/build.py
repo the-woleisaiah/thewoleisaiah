@@ -640,6 +640,8 @@ def main(check=False):
     jpages, jdates = journal.build(head, tail)
     pages.update({k: None for k in jpages})
 
+    build_testimonials(items)
+
     static = ["", "work.html", "about.html", "services.html", "framework.html", "blog.html", "contact.html"]
     urls = [u for u in static if u == "" or (ROOT / u).exists()] + list(pages)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -655,6 +657,66 @@ def main(check=False):
     if _cache is not None:
         CACHE.write_text(json.dumps(_cache, indent=1, sort_keys=True))
     print("Build complete.")
+
+
+def build_testimonials(items):
+    """Homepage 'What clients say' section from testimonials/testimonials.md (hidden when empty)."""
+    src = ROOT / "testimonials" / "testimonials.md"
+    entries = []
+    if src.exists():
+        try:
+            entries = yaml.safe_load(src.read_text(encoding="utf-8")) or []
+        except yaml.YAMLError as e:
+            raise ProjectError(f"testimonials/testimonials.md could not be read: {e}")
+        if not isinstance(entries, list):
+            raise ProjectError("testimonials/testimonials.md must be a list of '- quote:' blocks")
+    hrefs = {p["slug"]: p for p in items}
+    cards = []
+    for k, e in enumerate(entries):
+        if not isinstance(e, dict) or not e.get("quote") or not e.get("name"):
+            raise ProjectError(f"testimonials/testimonials.md entry {k + 1} needs at least quote: and name:")
+        who = ", ".join(str(x) for x in (e.get("role"), e.get("company")) if x)
+        photo = ""
+        if e.get("photo"):
+            f = ROOT / "testimonials" / str(e["photo"])
+            if not f.exists():
+                raise ProjectError(f"testimonials/testimonials.md: photo {e['photo']} is not in the testimonials folder")
+            out = optimise(f, "testimonials", slugify(f.stem))
+            photo = f'<img src="{out.relative_to(ROOT).as_posix()}" alt="" width="56" height="56" loading="lazy"/>'
+        else:
+            initials = "".join(w[0] for w in str(e["name"]).split()[:2]).upper()
+            photo = f'<span class="quote-initials" aria-hidden="true">{esc(initials)}</span>'
+        link = ""
+        if e.get("project") and e["project"] in hrefs:
+            pr = hrefs[e["project"]]
+            link = f'\n          <a class="case-link" href="{pr["href"]}">See the {esc(pr["title"])} project <i class="fa-solid fa-arrow-right"></i></a>'
+        cards.append(f'''      <figure class="quote-card reveal{DELAYS[k % 3]}">
+        <blockquote>{inline(e["quote"])}</blockquote>
+        <figcaption>
+          {photo}
+          <div><strong>{esc(e["name"])}</strong>{f"<span>{esc(who)}</span>" if who else ""}</div>
+        </figcaption>{link}
+      </figure>''')
+    html_out = ""
+    if cards:
+        html_out = '''  <section class="section wrap testimonials" id="testimonials" style="border-top:1px solid var(--line);">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow eyebrow--blue reveal">Testimonials</p>
+        <h2 class="reveal reveal-delay-1">What clients <em>say.</em></h2>
+      </div>
+    </div>
+    <div class="quote-grid">
+''' + "\n".join(cards) + '''
+    </div>
+  </section>'''
+    idx = ROOT / "index.html"
+    x = idx.read_text(encoding="utf-8")
+    a, b = "<!-- ENGINE:TESTIMONIALS:START -->", "<!-- ENGINE:TESTIMONIALS:END -->"
+    if a in x:
+        i, j = x.index(a) + len(a), x.index(b)
+        x = x[:i] + ("\n" + html_out + "\n  " if html_out else "\n  ") + x[j:]
+        idx.write_text(x, encoding="utf-8")
 
 
 def version_assets():
