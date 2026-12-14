@@ -30,6 +30,21 @@ Topics (`category:`): `brand` (Brand Thinking), `digital` (Digital Design), `pra
 
 Inside a post: `## Heading`, `### Smaller heading`, paragraphs, `- bullets`, `1. numbered`, `> quote`, `![Alt](image "Caption")`, and the same `::: grid` block as projects.
 
+## Add a client testimonial
+
+Open `testimonials/testimonials.md` on github.com (pencil icon) and add a block:
+
+```
+- quote: "What the client said, in their words."
+  name: Full Name
+  role: Founder
+  company: Company Name
+  project: kraft-entertainment   # optional: links to that case study
+  photo: full-name.jpg           # optional: upload the photo into the testimonials folder
+```
+
+The "What clients say" section appears on the homepage once there is at least one testimonial, and disappears if you remove them all. Only use real quotes, with the client's permission.
+
 ## Update an existing project
 
 Edit `projects/<name>/project.md` on github.com (pencil icon). Choose "create a new branch" for a preview first, or commit straight to `main` to publish immediately. To swap an image, upload a new file **with the same name** into the project folder.

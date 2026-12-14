@@ -281,7 +281,8 @@ def build(head, tail):
                "blogPost": [{"@type": "BlogPosting", "headline": B.plain(p["title"])[:110], "url": f"{B.SITE_URL}/{p['href']}",
                              "datePublished": p["date"].isoformat(), "author": B.PERSON_REF} for p in posts]}
     t = re.sub(r'\n<script type="application/ld\+json">.*?</script>', "", t, flags=re.S)
-    t = t.replace("</head>", B.jsonld(listing) + "\n</head>", 1)
+    t = re.sub(r"\s*</head>", "\n</head>", t, count=1)
+    t = t.replace("</head>", B.jsonld(listing).lstrip("\n") + "\n</head>", 1)
     blog.write_text(t, encoding="utf-8")
     print(f"{len(posts)} journal post(s)")
     return list(pages), {p["href"]: p["date"].isoformat() for p in posts}
