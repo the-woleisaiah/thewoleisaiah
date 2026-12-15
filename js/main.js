@@ -377,7 +377,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
   const WORD = 'thewoleisaiah';
-  const DIM = [38, 58, 86], GLOW = [77, 163, 255];
+  const DIM = [30, 56, 92], GLOW = [5, 140, 252];
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cells = [], sparks = [], step = 8, size = 6, raf = 0, visible = false, lastW = 0;
 
