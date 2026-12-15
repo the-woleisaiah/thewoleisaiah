@@ -178,7 +178,7 @@ def page(p, posts, head, tail):
         post["isPartOf"] = {"@type": "CreativeWorkSeries", "name": "IN THE BEGINNING"} if "In the Beginning" in p["type"] else None
         if not post["isPartOf"]:
             del post["isPartOf"]
-    crumbs = B.breadcrumb([("Home", f"{B.SITE_URL}/"), ("Journal", f"{B.SITE_URL}/blog.html"), (B.plain(title), url)])
+    crumbs = B.breadcrumb([("Home", f"{B.SITE_URL}/"), ("Writing", f"{B.SITE_URL}/blog.html"), (B.plain(title), url)])
     meta = (f'\n<meta property="article:published_time" content="{iso}"/>'
             f'\n<meta property="article:author" content="Aluko Oluwole Isaiah"/>'
             f'\n<meta property="article:section" content="{B.attr(CATEGORIES[p["category"]])}"/>')
@@ -209,7 +209,7 @@ def page(p, posts, head, tail):
   {MARK.format(slug=p["slug"])}
 
   <section class="wrap page-hero cs-hero article-hero">
-    <a class="cs-back reveal" href="blog.html"><i class="fa-solid fa-arrow-left"></i> Journal</a>
+    <a class="cs-back reveal" href="blog.html"><i class="fa-solid fa-arrow-left"></i> All writing</a>
     <p class="eyebrow eyebrow--blue reveal">{B.esc(CATEGORIES[p["category"]])} · {B.esc(p.get("type") or "Essay")}</p>
     <h1 class="reveal reveal-delay-1">{B.inline(title)}</h1>
     <p class="cs-lede reveal reveal-delay-2">{B.inline(summary)}</p>
@@ -276,7 +276,7 @@ def build(head, tail):
         filters = '      <button class="filter-btn active" data-filter="all">All</button>\n' + "\n".join(
             f'      <button class="filter-btn" data-filter="{c}">{B.esc(CATEGORIES[c])}</button>' for c in used)
     t = B.replace_between(t, "JOURNAL-FILTERS", filters, "blog.html")
-    listing = {"@context": "https://schema.org", "@type": "Blog", "name": "thewoleisaiah Journal",
+    listing = {"@context": "https://schema.org", "@type": "Blog", "name": "Writing by thewoleisaiah",
                "url": f"{B.SITE_URL}/blog.html", "author": B.PERSON_REF, "inLanguage": "en",
                "blogPost": [{"@type": "BlogPosting", "headline": B.plain(p["title"])[:110], "url": f"{B.SITE_URL}/{p['href']}",
                              "datePublished": p["date"].isoformat(), "author": B.PERSON_REF} for p in posts]}
