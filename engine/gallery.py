@@ -8,7 +8,8 @@ from gallery/<collection>/<YYYY-MM>/<image>.
 Drop images into a month folder (create it if needed) and they appear on the next
 build, newest month first. Delete an image to take it off the site. Captions are
 optional; without one the file name is used as the title. End a caption with * to
-feature that design in the teaser on the Work page (up to 8; otherwise the newest show).
+feature it on the Work page. The Work page only shows square church-media posts
+(up to TEASER); everything else stays on social.html.
 """
 import re
 from pathlib import Path
@@ -26,7 +27,9 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 COLLECTIONS = {
     "church-media": ("Church media", "Weekly flyers, series artwork, countdowns and event campaigns, most of them for RCCG Throne of Praise, Lafia."),
     "business": ("Business & campaigns", "Promotions, launches and campaign graphics for businesses, NGOs and creators."),
+    "celebrations": ("Weddings & celebrations", "Wedding invitations, naming ceremonies, graduations and congratulation posts."),
 }
+TEASER = 12          # square church-media designs shown on the Work page
 ORDER = list(COLLECTIONS)
 MARK = "<!-- built by portfolio engine: edit the gallery/ folders, not this file -->"
 
@@ -76,7 +79,9 @@ def _images(coll, errors):
                 continue
             key = f"{mdir.name}/{f.name}"
             title, star = caps.get(key) or (re.sub(r"[-_]+", " ", f.stem).strip().capitalize(), False)
-            items.append({"src": f, "ym": mdir.name, "year": m.group(1), "month": int(m.group(2)),
+            with Image.open(f) as im:
+                w, h = im.size
+            items.append({"src": f, "ym": mdir.name, "square": w == h, "year": m.group(1), "month": int(m.group(2)),
                           "title": title, "star": star, "stem": B.slugify(f.stem) or "design"})
     return items
 
@@ -216,11 +221,13 @@ def teaser(data, colls):
     w = work.read_text(encoding="utf-8")
     if "<!-- ENGINE:SOCIAL-TEASER:START -->" not in w:
         return
-    pool = [it for c in colls for it in data[c]]
-    latest = ([it for it in pool if it["star"]] + [it for it in data[colls[0]] if not it["star"]])[:8]
+    # Work page: square (1080 x 1080 style) church-media posts only, starred first, then newest.
+    # Portrait, landscape and other collections stay on social.html.
+    sq = [it for it in data.get("church-media", data[colls[0]]) if it["square"]]
+    latest = ([it for it in sq if it["star"]] + [it for it in sq if not it["star"]])[:TEASER]
     tiles = "\n".join(f'        <a class="g-item" href="social.html"><img src="{it["thumb"]}" alt="{B.attr(it["title"])}" width="{it["tw"]}" height="{it["th"]}" loading="lazy" decoding="async"/></a>' for it in latest)
     total = sum(len(data[c]) for c in colls)
-    html_out = f'''      <div class="g-grid g-grid--teaser reveal">
+    html_out = f'''      <div class="g-squares reveal">
 {tiles}
       </div>
       <a class="btn btn--blue reveal" href="social.html">See all {total} designs <i class="fa-solid fa-arrow-right"></i></a>'''

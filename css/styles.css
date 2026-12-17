@@ -2141,3 +2141,8 @@ html[data-theme="dark"] .prose a.btn--blue { color: var(--navy-deep); }
 .lightbox button:hover { background: var(--blue); border-color: var(--blue); color: var(--navy-deep); }
 .lightbox .lb-close { position: absolute; top: 18px; right: 18px; }
 @media (max-width: 600px) { .lightbox[open] { grid-template-columns: 1fr; } .lb-prev, .lb-next { position: absolute; bottom: 18px; } .lb-prev { left: 18px; } .lb-next { right: 18px; } .lightbox img { max-height: calc(100vh - 190px); } }
+.g-squares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 1.75rem; }
+.g-squares .g-item { margin: 0; aspect-ratio: 1; }
+.g-squares .g-item img { height: 100%; object-fit: cover; }
+@media (max-width: 860px) { .g-squares { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .g-squares { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
