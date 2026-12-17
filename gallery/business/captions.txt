@@ -1,0 +1,23 @@
+# One line per design: <month-folder>/<file>: Title shown on the site
+# End a title with * to feature it on the Work page.
+# New files: name them church-NNN.jpg / social-NNN.jpg, continuing the numbers.
+2024-05/social-001.jpg: Occupy & Dominate business mentorship
+2024-06/social-002.jpg: Become a Digital Affiliate Marketer
+2024-06/social-004.jpg: Wellness Weekend, Atim Ekanem Foundation
+2024-07/social-005.jpg: SignOut Sales
+2024-08/social-006.jpg: Atim Ekanem Foundation, August new month
+2024-08/social-007.jpg: Passion2Profits online course
+2024-10/social-011.jpg: Gold Clothiers
+2024-11/social-015.jpg: Chill Autos, International Men's Day
+2024-11/social-016.jpg: Estrella Rooftop, Hello Wednesday dining
+2024-11/social-017.jpg: Estrella Rooftop, Hello Wednesday terrace
+2024-11/social-018.jpg: Estrella Rooftop, Hello Wednesday
+2024-11/social-019.jpg: Estrella Rooftop, Motivation Monday
+2024-11/social-023.jpg: Sege, new service launch
+2024-12/social-024.jpg: Harley Innovation Hub roll-up banner
+2024-12/social-025.jpg: Merry Christmas from TwiGitals
+2024-12/social-026.jpg: Take Life Easy Nigeria, thank you 2024
+2025-08/social-027.jpg: Raasi Collection, desk stand (back)
+2025-08/social-028.jpg: Raasi Collection, desk stand
+2025-08/social-029.jpg: Raasi Collection flyer
+2025-11/social-030.jpg: Faith Multimedia services

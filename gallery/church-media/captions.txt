@@ -1,0 +1,125 @@
+# One line per design: <month-folder>/<file>: Title shown on the site
+# End a title with * to feature it on the Work page.
+# New files: name them church-NNN.jpg / social-NNN.jpg, continuing the numbers.
+2024-03/church-001.jpg: Sound of Revival, live worship
+2024-05/church-002.jpg: Grace to Be Great
+2024-06/church-003.jpg: Father's Day & Praise Sunday
+2024-06/church-004.jpg: Revealed Word
+2024-06/church-005.jpg: Super Hymnal Sunday
+2024-07/church-006.jpg: Carriers of Light, Day 4
+2024-07/church-007.jpg: Carriers of Light
+2024-07/church-008.jpg: Month of Rest on Every Side
+2024-07/church-009.jpg: Worshipmentalist quote card
+2024-08/church-010.jpg: Command Your Day
+2024-08/church-011.jpg: Ember Month Thanksgiving
+2024-08/church-012.jpg: Men Super & Health Sunday
+2024-08/church-013.jpg: Perpetual Praise
+2024-08/church-014.jpg: The Sacrifice of Praise
+2024-08/church-015.jpg: Youth Sunday
+2024-09/church-016.jpg: Business & Leadership Sunday
+2024-09/church-017.jpg: Cultural Sunday
+2024-09/church-018.jpg: Doctrinal Teaching
+2024-09/church-019.jpg: Finding Answers in His Presence
+2024-09/church-020.jpg: Mercy for a New Beginning
+2024-09/church-021.jpg: Month of the Supernatural
+2024-09/church-022.jpg: The Well of His Presence, concert
+2024-10/church-023.jpg: Divine Restoration
+2024-10/church-024.jpg: Family & Friends Sunday
+2024-10/church-025.jpg: Minister Divine Favour, confirmed
+2024-11/church-026.jpg: Breeze FM Christmas Carol invitation
+2024-11/church-027.jpg: Family & Friends Christmas Carol
+2024-11/church-028.jpg: Grace & Truth Christmas Carol
+2024-11/church-029.jpg: The Lord Is My Helper
+2024-11/church-030.jpg: The Well of His Presence, main flyer
+2024-12/church-031.jpg: Christmas Carol, 4 days to go
+2024-12/church-032.jpg: Christmas Parade 2024
+2024-12/church-033.jpg: The Hand of God
+2025-01/church-034.jpg: January Thanksgiving sermon note
+2025-01/church-035.jpg: North Thanksgiving Service
+2025-01/church-036.jpg: South West & South East Thanksgiving
+2025-01/church-037.jpg: South West Thanksgiving
+2025-02/church-038.jpg: Sanctified Youth
+2025-02/church-039.jpg: Special Divine Encounter
+2025-03/church-040.jpg: The Rod of Fire, alternate
+2025-03/church-041.jpg: The Rod of Fire in the Hand of a Youth
+2025-03/church-042.jpg: The Rod of Fire, landscape
+2025-03/church-043.jpg: The Rod of Fire *
+2025-03/church-044.jpg: The Rod of Impact
+2025-04/church-045.jpg: Happy Easter
+2025-04/church-046.jpg: New Era of Favour
+2025-04/church-047.jpg: Sisters Arise!
+2025-04/church-048.jpg: The Favour of Resurrection
+2025-05/church-049.jpg: Light Up Lafia, Bukan Sidi
+2025-05/church-050.jpg: Light Up Lafia crusade
+2025-05/church-051.jpg: Light Up Lafia *
+2025-05/church-052.jpg: The Believer's Mandate, Super Sunday
+2025-05/church-053.jpg: The Believer's Mandate
+2025-06/church-054.jpg: Davidic Praise Dance
+2025-06/church-055.jpg: Golden Jubilee celebration
+2025-06/church-056.jpg: June Thanksgiving
+2025-06/church-057.jpg: The Cave of Adullam night vigil
+2025-06/church-058.jpg: The David's Generation
+2025-07/church-059.jpg: Discussion Sunday
+2025-07/church-060.jpg: Growing in Gratitude, 3 days to go
+2025-07/church-061.jpg: Growing in Gratitude, Day 2
+2025-07/church-062.jpg: Growing in Gratitude, Day 3
+2025-07/church-063.jpg: Growing in Gratitude *
+2025-07/church-064.jpg: Joshua's Generation
+2025-07/church-065.jpg: July series overview
+2025-07/church-066.jpg: Thank you
+2025-08/church-067.jpg: The Expression of the Conquest
+2025-08/church-068.jpg: The Father's Voice of Conquest, Men Super Sunday
+2025-08/church-069.jpg: The Father's Voice of Conquest
+2025-08/church-070.jpg: The Overcomer's Voice, landscape
+2025-08/church-071.jpg: The Overcomer's Voice, Super Sunday
+2025-08/church-072.jpg: The Overcomer's Voice *
+2025-09/church-073.jpg: Men of Favour
+2025-09/church-074.jpg: Now Ministering
+2025-09/church-075.jpg: The Burning Altar vigil
+2025-09/church-076.jpg: Walking in the Favour of God, badge
+2025-09/church-077.jpg: Walking in the Favour of God, banner
+2025-09/church-078.jpg: Walking in the Favour of God
+2025-10/church-079.jpg: Old School Sunday *
+2025-11/church-080.jpg: All-White Thanksgiving
+2025-11/church-081.jpg: Beginning the Month with the Lord
+2025-11/church-082.jpg: Movie Night *
+2025-11/church-083.jpg: Operation Stand in the Gap
+2025-11/church-084.jpg: Pantocrato
+2025-11/church-085.jpg: Prophetic Prayer Release
+2025-11/church-086.jpg: The Winning Mentality
+2025-12/church-087.jpg: Breeze FM Christmas Carol 2025, alternate
+2025-12/church-088.jpg: Breeze FM Christmas Carol 2025
+2026-04/church-089.jpg: Recalibration
+2026-04/church-090.jpg: Super Sunday Service
+2026-05/church-091.jpg: Movie Night 2026
+2026-06/church-092.jpg: Appreciation Celebration Service
+2026-06/church-093.jpg: Choir Concert, 62 days to go
+2026-06/church-094.jpg: June Thanksgiving 2026
+2026-06/church-095.jpg: The Staying Power, new month
+2026-06/church-096.jpg: The Staying Power
+2026-07/church-097.jpg: Mid-Year Thanksgiving
+2026-07/church-098.jpg: Rebuilding Destinies, 5 days to go
+2026-07/church-099.jpg: Rebuilding Destinies T-shirt
+2026-07/church-100.jpg: Rebuilding Destinies *
+2026-08/church-101.jpg: 25th Anniversary Summer Youth Camp
+2026-08/church-102.jpg: Dominion, annual choir concert
+2026-08/church-103.jpg: Men Super Sunday
+2026-08/church-104.jpg: Now Ministering, Min. O'Psalmist
+2026-08/church-105.jpg: The Exagoras Super Sunday
+2026-09/church-106.jpg: The Exagoras Super Sunday, September
+2026-10/church-107.jpg: Declaration of the Week
+2026-10/church-108.jpg: October Communion Service
+2026-10/church-109.jpg: October Thanksgiving
+2026-10/church-110.jpg: Why Did God Send Me Here?
+2026-11/church-111.jpg: Declaration of the Week, Luke 5
+2026-11/church-112.jpg: Declaration of the Week, Psalm 71
+2026-11/church-113.jpg: Explosive Growth Drive: Talent
+2026-11/church-114.jpg: Family Weekend
+2026-11/church-115.jpg: Investments into 2027
+2026-11/church-116.jpg: Let There Be Light
+2026-11/church-117.jpg: The King's Royal Carol
+2026-12/church-118.jpg: Breeze FM Christmas Carol 2026 *
+2026-12/church-119.jpg: December Thanksgiving
+2026-12/church-120.jpg: Declaration of the Week, Psalm 91
+2026-12/church-121.jpg: Family Thanksgiving
+2026-12/church-122.jpg: The Lord Reigns, new song

@@ -640,6 +640,15 @@ def main(check=False):
     jpages, jdates = journal.build(head, tail)
     pages.update({k: None for k in jpages})
 
+    import gallery
+    gpages = gallery.build(head, tail)
+    for name, html_text in gpages.items():
+        f = ROOT / name
+        if not f.exists() or f.read_text(encoding="utf-8") != html_text:
+            f.write_text(html_text, encoding="utf-8")
+            print(f"  page   {name}")
+    pages.update({k: None for k in gpages})
+
     build_testimonials(items)
 
     static = ["", "work.html", "about.html", "services.html", "framework.html", "blog.html", "contact.html"]

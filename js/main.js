@@ -447,3 +447,40 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
 })();
+
+/* Social & church media gallery: tabs, year filter, full-size viewer */
+(function () {
+  const gal = document.querySelector('.gallery');
+  if (!gal) return;
+  const tabs = gal.querySelectorAll('.g-tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.classList.toggle('active', x === t); x.setAttribute('aria-selected', x === t); });
+    gal.querySelectorAll('.g-panel').forEach(p => { p.hidden = p.id !== t.dataset.tab; });
+  }));
+  gal.querySelectorAll('.g-panel').forEach(panel => {
+    const chips = panel.querySelectorAll('.g-years .filter-btn');
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(x => x.classList.toggle('active', x === c));
+      panel.querySelectorAll('.g-month').forEach(m => { m.hidden = c.dataset.yr !== 'all' && m.dataset.yr !== c.dataset.yr; });
+    }));
+  });
+  const lb = document.querySelector('.lightbox');
+  if (!lb || typeof lb.showModal !== 'function') return;   // old browsers: links just open the image
+  const img = lb.querySelector('img'), cap = lb.querySelector('figcaption strong'), date = lb.querySelector('figcaption .mono-tag');
+  let list = [], i = 0;
+  const show = () => { const a = list[i]; img.src = a.getAttribute('href'); img.alt = a.dataset.title; cap.textContent = a.dataset.title; date.textContent = a.dataset.date; };
+  const step = d => { i = (i + d + list.length) % list.length; show(); };
+  gal.addEventListener('click', e => {
+    const a = e.target.closest('.g-item');
+    if (!a) return;
+    e.preventDefault();
+    list = [...a.closest('.g-panel').querySelectorAll('.g-month:not([hidden]) .g-item')];
+    i = list.indexOf(a); show(); lb.showModal();
+  });
+  lb.querySelector('.lb-prev').addEventListener('click', () => step(-1));
+  lb.querySelector('.lb-next').addEventListener('click', () => step(1));
+  lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  lb.addEventListener('close', () => { img.removeAttribute('src'); });
+})();

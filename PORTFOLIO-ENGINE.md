@@ -30,6 +30,18 @@ Topics (`category:`): `brand` (Brand Thinking), `digital` (Digital Design), `pra
 
 Inside a post: `## Heading`, `### Smaller heading`, paragraphs, `- bullets`, `1. numbered`, `> quote`, `![Alt](image "Caption")`, and the same `::: grid` block as projects.
 
+## Add social or church media designs
+
+Designs live in `gallery/<collection>/<YYYY-MM>/`, for example `gallery/church-media/2026-12/`.
+
+1. On github.com open `gallery/church-media` (or `gallery/business`).
+2. Open the month folder, or create it: **Add file → Upload files**, and type the folder name before the files, e.g. `2027-01/`.
+3. Drag in the images (PNG or JPG; any size, the engine resizes them) and commit to a new branch.
+4. Name files `church-NNN.jpg` (church media) or `social-NNN.jpg` (business, weddings), continuing the last number. Add a title in `captions.txt` (`2027-01/church-123.jpg: Watchnight Service`). End it with ` *` to feature it on the Work page.
+5. Open the pull request, check the preview, merge.
+
+New month folders appear at the top of the Social & church media page automatically. Delete an image to remove it.
+
 ## Add a client testimonial
 
 Open `testimonials/testimonials.md` on github.com (pencil icon) and add a block:
