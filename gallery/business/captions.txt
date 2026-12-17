@@ -1,0 +1,15 @@
+# One line per design: <month-folder>/<file>: Title shown on the site
+2024-06/become-a-digital-affiliate-marketer.jpg: Become a Digital Affiliate Marketer
+2024-06/wellness-weekend-atim-ekanem-foundation.jpg: Wellness Weekend, Atim Ekanem Foundation
+2024-07/signout-sales.jpg: SignOut Sales
+2024-08/passion2profits-online-course.jpg: Passion2Profits online course
+2024-10/gold-clothiers.jpg: Gold Clothiers
+2024-11/chill-autos-international-men-s-day.jpg: Chill Autos, International Men's Day
+2024-11/estrella-rooftop-motivation-monday.jpg: Estrella Rooftop, Motivation Monday
+2024-11/sege-new-service-launch.jpg: Sege, new service launch
+2024-12/harley-innovation-hub-roll-up-banner.jpg: Harley Innovation Hub roll-up banner
+2024-12/merry-christmas-from-twigitals.jpg: Merry Christmas from TwiGitals
+2025-08/raasi-collection-desk-stand-back.jpg: Raasi Collection, desk stand (back)
+2025-08/raasi-collection-desk-stand.jpg: Raasi Collection, desk stand
+2025-08/raasi-collection-flyer.jpg: Raasi Collection flyer
+2025-11/faith-multimedia-services.jpg: Faith Multimedia services
