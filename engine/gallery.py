@@ -2,8 +2,8 @@
 Gallery — builds social.html (social & church media) and the teaser on work.html
 from gallery/<collection>/<YYYY-MM>/<image>.
 
-    gallery/church-media/2026-12/december-thanksgiving.jpg
-    gallery/church-media/captions.txt   ->  2026-12/december-thanksgiving.jpg: December Thanksgiving
+    gallery/church-media/2026-12/church-122.jpg
+    gallery/church-media/captions.txt   ->  2026-12/church-122.jpg: December Thanksgiving
 
 Drop images into a month folder (create it if needed) and they appear on the next
 build, newest month first. Delete an image to take it off the site. Captions are

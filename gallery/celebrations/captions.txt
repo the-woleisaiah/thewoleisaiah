@@ -1,11 +1,13 @@
 # One line per design: <month-folder>/<file>: Title shown on the site
-2024-06/blessing-shedrach-save-the-date.jpg: Blessing & Shedrach save the date
-2024-09/sarah-daniel-wedding-invitation-green-edition.jpg: Sarah & Daniel wedding invitation, green edition
-2024-09/sarah-daniel-wedding-invitation.jpg: Sarah & Daniel wedding invitation
-2024-10/congratulations-mr-mrs-asher-ayomide.jpg: Congratulations, Mr & Mrs Asher Ayomide
-2024-10/happy-convocation-eniola-olatunji.jpg: Happy Convocation, Eniola Olatunji
-2024-10/jacob-ademu-wedding-invitation.jpg: Jacob & Ademu wedding invitation
-2024-10/naming-ceremony-card.jpg: Naming ceremony card
-2024-11/nysc-passing-out-adiogu-chiwendu.jpg: NYSC passing out, Adiogu Chiwendu
-2024-11/nysc-passing-out-kinjoalu-kumater-daniel.jpg: NYSC passing out, Kinjoalu Kumater Daniel
-2024-11/nysc-passing-out-sarah-oboh.jpg: NYSC passing out, Sarah Oboh
+# End a title with * to feature it on the Work page.
+# New files: name them church-NNN.jpg / social-NNN.jpg, continuing the numbers.
+2024-06/social-003.jpg: Blessing & Shedrach save the date
+2024-09/social-008.jpg: Sarah & Daniel wedding invitation, green edition
+2024-09/social-009.jpg: Sarah & Daniel wedding invitation
+2024-10/social-010.jpg: Congratulations, Mr & Mrs Asher Ayomide
+2024-10/social-012.jpg: Happy Convocation, Eniola Olatunji
+2024-10/social-013.jpg: Jacob & Ademu wedding invitation
+2024-10/social-014.jpg: Naming ceremony card
+2024-11/social-020.jpg: NYSC passing out, Adiogu Chiwendu
+2024-11/social-021.jpg: NYSC passing out, Kinjoalu Kumater Daniel
+2024-11/social-022.jpg: NYSC passing out, Sarah Oboh
