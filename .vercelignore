@@ -1,8 +1,9 @@
-# Source material for the portfolio engine — never deployed
-projects/
-engine/
-.github/
-PORTFOLIO-ENGINE.md
-journal/
-testimonials/
-gallery/
+# Source material for the portfolio engine — never deployed.
+# Leading "/" = only the top-level folder (so assets/gallery etc. still deploy).
+/projects/
+/engine/
+/.github/
+/PORTFOLIO-ENGINE.md
+/journal/
+/testimonials/
+/gallery/
