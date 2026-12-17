@@ -1,14 +1,4 @@
-WEBSITE DESIGN — IMAGE FOLDER
-============================================
-Place your website screenshot/mockup images here.
-Name them to match the project cards in work.html:
-
-  hug-and-fly.jpg      → Hug and Fly Travels Website
-  atim-ekanem.jpg      → Atim Ekanem Foundation Website
-
-Then in work.html, replace each proj-img-inner div with:
-  <img src="assets/website-design/hug-and-fly.jpg"
-       alt="Hug and Fly Travels Website"
-       style="width:100%;height:100%;object-fit:cover;" />
-
-Recommended image size: 1600 × 900px (16:9), JPG or PNG.
+WEBSITE CARDS (Work page, Websites section)
+Put one screenshot per site here, 1600 x 1000px (16:10), JPG, named:
+  atim-ekanem.jpg, hug-and-fly.jpg, cicmed.jpg, nacwyca.jpg, sara-feeds.jpg
+A site without an image shows a branded placeholder card.
